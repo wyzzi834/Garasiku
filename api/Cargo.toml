@@ -1,0 +1,20 @@
+[package]
+name = "garasiku-api"
+version = "0.1.0"
+edition = "2021"
+
+# Daftar library (di Rust disebut "crate") yang dipakai API ini
+[dependencies]
+# axum: framework REST API (routing GET/POST/PUT/PATCH/DELETE)
+axum = "0.8"
+# tokio: mesin async, menjalankan server
+tokio = { version = "1", features = ["full"] }
+# serde: mengubah struct Rust <-> JSON
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# sqlx: koneksi ke PostgreSQL (database Supabase) memakai SQL biasa
+sqlx = { version = "0.8", features = ["runtime-tokio", "tls-native-tls", "postgres", "chrono"] }
+# chrono: tipe tanggal (kolom tanggal servis)
+chrono = { version = "0.4", features = ["serde"] }
+# dotenvy: membaca file .env (alamat & password database)
+dotenvy = "0.15"
